@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N3 시험 직전 1시간 파이널 예측 CBT (70문항)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --accent: #f59e0b;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --err: #f43f5e;
+      --err-bg: rgba(244, 63, 94, 0.14);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Inter", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px 12px 64px;
+      min-height: 100vh;
+    }
+    .jp { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .top-flex {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245, 158, 11, 0.16); color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    h1 { font-size: 1.3rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .timer-box {
+      background: #0f172a; border: 1px solid var(--primary);
+      padding: 8px 14px; border-radius: 12px; text-align: center;
+    }
+    .timer-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 700; display: block; }
+    .timer-val { font-size: 1.25rem; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #082f49; border-color: var(--primary); font-weight: 800; }
+    .tab-btn.wrong-tab.active { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .stat {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
+    }
+    .stat span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .stat strong { font-size: 1.05rem; font-weight: 800; }
+
+    .progress-bar { height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+    }
+    .q-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .cat-pill {
+      background: rgba(56, 189, 248, 0.14); color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 11px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800;
+    }
+    .tts-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tts-btn:hover { border-color: var(--primary); }
+
+    .question-box {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 16px; margin-bottom: 16px;
+    }
+    .q-guide { font-size: 0.84rem; color: #fbbf24; font-weight: 700; margin-bottom: 8px; }
+    .q-stem { font-size: 1.28rem; font-weight: 700; line-height: 1.75; color: #fff; white-space: pre-line; }
+    .q-stem u { text-decoration: underline wavy var(--primary); text-underline-offset: 5px; color: #7dd3fc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      background: var(--surface-2); color: var(--text); border: 2px solid var(--border);
+      border-radius: 12px; padding: 13px 15px; font-size: 1.0rem; font-weight: 700;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #31425b; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-num {
+      width: 28px; height: 28px; border-radius: 8px; background: #0f172a; color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.86rem; font-weight: 800; flex-shrink: 0;
+    }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #86efac; }
+    .opt-btn.correct .opt-num { background: var(--ok); color: #052e16; }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #fda4af; }
+    .opt-btn.wrong .opt-num { background: var(--err); color: #fff; }
+
+    .feedback-panel {
+      margin-top: 18px; border-top: 2px dashed var(--border); padding-top: 18px; display: none;
+    }
+    .feedback-panel.show { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .verdict {
+      padding: 12px 15px; border-radius: 12px; font-weight: 800; font-size: 1.02rem; margin-bottom: 12px;
+    }
+    .verdict.ok { background: var(--ok-bg); border: 1px solid var(--ok); color: #4ade80; }
+    .verdict.bad { background: var(--err-bg); border: 1px solid var(--err); color: #fb7185; }
+
+    .mem-card {
+      background: #0f172a; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 13px 15px; margin-bottom: 10px;
+    }
+    .mem-card.sound { border-left-color: #fbbf24; }
+    .mem-card.trap { border-left-color: #f43f5e; }
+    .mem-title { font-size: 0.82rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .mem-card.sound .mem-title { color: #fbbf24; }
+    .mem-card.trap .mem-title { color: #fb7185; }
+    .mem-body { font-size: 0.94rem; color: #e2e8f0; white-space: pre-line; }
+
+    .nav-row { display: flex; gap: 10px; margin-top: 16px; }
+    .nav-btn {
+      flex: 1; padding: 13px; border-radius: 12px; border: none; font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    }
+    .nav-prev { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .nav-next { background: linear-gradient(135deg, var(--primary), #60a5fa); color: #082f49; }
+    .shortcut-hint { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="top-flex">
+      <div>
+        <span class="badge-live">🔥 시험 1시간 전 파이널 적중 CBT (70문항)</span>
+        <h1>JLPT N3 합격 직전 초단기 예측 모의고사</h1>
+      </div>
+      <div class="timer-box">
+        <span class="timer-lbl">입실 전 카운트다운</span>
+        <span class="timer-val" id="timerDisplay">60:00</span>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filterTabs">
+      <button class="tab-btn active" data-cat="ALL">전체 적중 (70문항)</button>
+      <button class="tab-btn" data-cat="KANJI">한자읽기·장단음 (24)</button>
+      <button class="tab-btn" data-cat="GRAMMAR">핵심문법 001~137 (26)</button>
+      <button class="tab-btn" data-cat="KEIGO">경어·지시어·회화 (20)</button>
+      <button class="tab-btn wrong-tab" data-cat="WRONG">🚨 오답 집중암기 (<span id="wrongCntBadge">0</span>)</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><span>진행 문항</span><strong id="stIdx">1 / 70</strong></div>
+      <div class="stat"><span>정답</span><strong id="stOk" style="color:var(--ok)">0</strong></div>
+      <div class="stat"><span>오답(복습대상)</span><strong id="stBad" style="color:var(--err)">0</strong></div>
+      <div class="stat"><span>예상 합격권</span><strong id="stRate" style="color:var(--primary)">0%</strong></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </header>
+
+  <main class="card">
+    <div class="q-meta">
+      <span class="cat-pill" id="qCatPill">한자읽기 · 장음 적중</span>
+      <button type="button" class="tts-btn" id="speakBtn">🔊 일본어 발음 듣기 (R)</button>
+    </div>
+
+    <div class="question-box">
+      <div class="q-guide" id="qGuide">밑줄 친 단어의 올바른 읽기를 고르십시오.</div>
+      <div class="q-stem jp" id="qStem"></div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-panel" id="fbPanel">
+      <div class="verdict" id="verdictBox"></div>
+
+      <div class="mem-card sound">
+        <div class="mem-title">🔊 연상 발음 &amp; 1초 암기 스토리</div>
+        <div class="mem-body" id="fbMnemonic"></div>
+      </div>
+
+      <div class="mem-card">
+        <div class="mem-title">🧩 한자 구조·문법 접속 공식 (시험장 직전 핵심)</div>
+        <div class="mem-body" id="fbRule"></div>
+      </div>
+
+      <div class="mem-card trap">
+        <div class="mem-title">🚨 출제자 함정 포인트 (오답 소거법)</div>
+        <div class="mem-body" id="fbTrap"></div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="nav-btn nav-prev" id="prevBtn">← 이전 문항</button>
+      <button type="button" class="nav-btn nav-next" id="nextBtn">다음 문항 (Enter) →</button>
+    </div>
+    <div class="shortcut-hint">단축키: 숫자키 1~4 (정답 선택) · Enter (다음 문항) · R (일본어 음성 재생)</div>
+  </main>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 장음 적중",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "深い<u>呼吸</u>をして、気持ちを落ち着けた。",
+    "tts": "深い呼吸をして、気持ちを落ち着けた。",
+    "options": [
+      "こきゅう (코큐-)",
+      "こきゅ (코큐)",
+      "ごきゅう (고큐-)",
+      "こくう (코쿠-)"
+    ],
+    "ans": 0,
+    "mnemonic": "숨을 '코(呼)'로 내쉬고 '큐~(吸)' 길게 들이마신다 → 코큐-(こきゅう)!\n뜻: 깊은 호흡을 하고 마음을 진정시켰다.",
+    "rule": "呼(こ) + 吸(きゅう, 장음 う). 기출 빈출 1순위 한자어입니다.",
+    "trap": "吸(きゅう)의 장음 'う'를 빠뜨린 단음(こきゅ)이나 앞글자 탁음(ごきゅう) 오답에 주의하세요."
+  },
+  {
+    "id": 2,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 장음 적중",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "このバスの<u>終点</u>は東京駅です。",
+    "tts": "このバスの終点は東京駅です。",
+    "options": [
+      "しゅてん (슈텐)",
+      "しゅうてん (슈-텐)",
+      "じゅうてん (쥬-텐)",
+      "しゅうでん (슈-덴)"
+    ],
+    "ans": 1,
+    "mnemonic": "종점에 도착하면 '슈우~(휴~) 텐(도착)!' 하고 한숨 돌린다 → 슈-텐(しゅうてん)!\n뜻: 이 버스의 종점은 도쿄역입니다.",
+    "rule": "終(しゅう, 장음) + 点(てん, 청음). 반대말: 始発(しはつ · 첫차).",
+    "trap": "しゅうでん(終電: 막차)과 헷갈리기 쉬우며 点은 청음 'てん'입니다."
+  },
+  {
+    "id": 3,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 장음 적중",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "弟は1年で<u>身長</u>が10センチも伸びた。",
+    "tts": "弟は1年で身長が10センチも伸びた。",
+    "options": [
+      "しんちょう (신쵸-)",
+      "しんちょ (신쵸)",
+      "じんちょう (진쵸-)",
+      "しんじょう (신죠-)"
+    ],
+    "ans": 0,
+    "mnemonic": "신장(키)을 잴 때는 허리를 '쵸우~(쭉~)' 길게 편다 → 신쵸-(しんちょう)!\n뜻: 남동생은 1년 만에 키가 10cm나 컸다.",
+    "rule": "身(しん) + 長(ちょう, 장음). 한자어 '長'은 장음 'ちょう'가 기본입니다.",
+    "trap": "身을 탁음(じん)으로 읽거나 長의 장음 'う'를 생략한 보기를 피하세요."
+  },
+  {
+    "id": 4,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 장음 2연속",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "彼は<u>西洋</u>の美術について研究している。",
+    "tts": "彼は西洋の美術について研究している。",
+    "options": [
+      "せいよ (세이요)",
+      "さいよう (사이요-)",
+      "せいよう (세-요-)",
+      "せよう (세요)"
+    ],
+    "ans": 2,
+    "mnemonic": "서양은 세-요-(西洋)! 앞뒤 모두 장음으로 길게 뺀다 → 세-요-(せいよう)!\n뜻: 그는 서양 미술에 대해 연구하고 있다.",
+    "rule": "西(せい, 장음) + 洋(よう, 장음). 4박자 장음 단어입니다.",
+    "trap": "西를 さい로 읽거나 よう의 장음 'う'를 뺀 오답을 조심하세요."
+  },
+  {
+    "id": 5,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 장음 적중",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "冷たいものを食べすぎて<u>腹痛</u>がする。",
+    "tts": "冷たいものを食べすぎて腹痛がする。",
+    "options": [
+      "ふくつ (후쿠츠)",
+      "ふくつう (후쿠츠-)",
+      "ふっつう (훗츠-)",
+      "はらつう (하라츠-)"
+    ],
+    "ans": 1,
+    "mnemonic": "배가 아파서 '후쿠(배)~ 츠우~(으으 아파!)' 하고 장음으로 앓는다 → 후쿠츠-(ふくつう)!\n뜻: 찬 것을 너무 많이 먹어서 복통이 난다.",
+    "rule": "腹(ふく, 촉음 없음) + 痛(つう, 장음). 관련어: 頭痛(ずつう · 두통).",
+    "trap": "ふっつう(촉음)가 아니라 '후-쿠-츠-우'로 읽습니다."
+  },
+  {
+    "id": 6,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 필수",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "着物の<u>帯</u>をきれいに結ぶ。",
+    "tts": "着物の帯をきれいに結ぶ。",
+    "options": [
+      "おび (오비)",
+      "たい (타이)",
+      "ぬの (누노)",
+      "ひも (히모)"
+    ],
+    "ans": 0,
+    "mnemonic": "기모노 허리에 두르는 띠 = 한국에서도 그대로 쓰는 '오비(おび)'!\n뜻: 기모노의 허리띠를 예쁘게 매다.",
+    "rule": "帯(띠 대): 단독 훈독 'おび', 한자어 결합(携帯 케-타이) 시 음독 'たい'.",
+    "trap": "단독 명사인데 음독 'たい'를 고르지 않도록 주의하세요."
+  },
+  {
+    "id": 7,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 필수",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "荷物を隣の部屋に<u>移す</u>。",
+    "tts": "荷物を隣の部屋に移す。",
+    "options": [
+      "うつす (우츠스)",
+      "うごく (우고쿠)",
+      "なおす (나오스)",
+      "わたす (와타스)"
+    ],
+    "ans": 0,
+    "mnemonic": "물건을 옆방으로 '우츠(우르르) 스윽' 옮긴다 → 우츠스(うつす)!\n한자: 禾(벼)가 많아져(多) 옮겨 심는 모습.",
+    "rule": "移す(うつす: 옮기다 · 타동사) ↔ 移る(うつる: 옮겨지다 · 자동사).",
+    "trap": "運ぶ(はこぶ: 운반하다)와 한자 모양을 혼동하지 마세요."
+  },
+  {
+    "id": 8,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 필수",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "道に迷って<u>困って</u>いる人を助けた。",
+    "tts": "道に迷って困っている人を助けた。",
+    "options": [
+      "こまって (코맛테)",
+      "まよって (마욧테)",
+      "なやんで (나얀데)",
+      "おこって (오콧테)"
+    ],
+    "ans": 0,
+    "mnemonic": "울타리(囗) 안에 나무(木)가 갇혀 '코마루~' 곤란해한다 → 困って(こまって)!\n뜻: 길을 잃어 곤란해하고 있는 사람을 도왔다.",
+    "rule": "困る(こまる: 곤란하다) → て형 촉음변화 '困って(こまって)'.",
+    "trap": "困(곤란할 곤: 囗+木)과 回(돌 회: 囗+口) 부수 차이를 구별하세요."
+  },
+  {
+    "id": 9,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 구분",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "悲しい映画を見て<u>涙</u>が出た。",
+    "tts": "悲しい映画を見て涙が出た。",
+    "options": [
+      "なみだ (나미다)",
+      "あせ (아세)",
+      "みず (미즈)",
+      "つゆ (츠유)"
+    ],
+    "ans": 0,
+    "mnemonic": "눈에서 흘러나오는 물 = '나미다(涙 · 눈물)'! 마지막 '다(だ)' 탁음 주의.\n한자: 氵(물 수) + 戻(돌아올 려).",
+    "rule": "涙(눈물 루): 훈독 'なみだ'. 汗(あせ: 땀)과 물수변(氵) 공통.",
+    "trap": "청음 'なみた'가 아니라 탁음 'なみだ'입니다."
+  },
+  {
+    "id": 10,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 탁음 주의",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "雨が降って<u>地面</u>がぬれている。",
+    "tts": "雨が降って地面がぬれている。",
+    "options": [
+      "ちめん (치멘)",
+      "じめん (지멘)",
+      "ぢめん (지멘)",
+      "ちみん (치민)"
+    ],
+    "ans": 1,
+    "mnemonic": "지진(地震: 지신)과 똑같이 땅 표면(地面)도 탁음 '지멘(じめん)'!\n뜻: 비가 내려서 지면(땅바닥)이 젖어 있다.",
+    "rule": "地는 地下鉄(ちかてつ)에서는 ち, 地震·地面에서는 탁음 じ로 읽습니다.",
+    "trap": "청음 ちめん을 고르는 실수가 가장 많습니다."
+  },
+  {
+    "id": 11,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 탁음·발음",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "風邪が<u>完全</u>に治ってから学校へ行く。",
+    "tts": "風邪が完全に治ってから学校へ行く。",
+    "options": [
+      "かんせん (칸센)",
+      "かんぜん (칸젠)",
+      "がんぜん (간젠)",
+      "かんせい (칸세-)"
+    ],
+    "ans": 1,
+    "mnemonic": "한국어 '완전' → 완(かん) + 전(ぜん, 탁음) = 칸젠(かんぜん)!\n뜻: 감기가 완전히 나은 후에 학교에 간다.",
+    "rule": "完(かん) + 全(ぜん, 탁음). かんせん(感染: 감염)과 구별.",
+    "trap": "全은 全部·安全·完全 모두 탁음 'ぜん'입니다."
+  },
+  {
+    "id": 12,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 동사 훈독",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "赤ちゃんが大きな声で<u>泣き</u>出した。",
+    "tts": "赤ちゃんが大きな声で泣き出した。",
+    "options": [
+      "なき (나키)",
+      "さけび (사케비)",
+      "わらい (와라이)",
+      "うたい (우타이)"
+    ],
+    "ans": 0,
+    "mnemonic": "사람이 눈물(氵) 흘리며 울다 = 泣く(なく)!\n비교: 새·동물이 울다 = 鳴く(なく · 口+鳥).",
+    "rule": "泣く(なく: 사람이 울다) + だす(갑자기 ~하기 시작하다) = 泣き出した.",
+    "trap": "笑う(わらう: 웃다)와 반대 뜻입니다."
+  },
+  {
+    "id": 13,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "急に<u>気温</u>が下がって寒くなった。",
+    "tts": "急に気温が下がって寒くなった。",
+    "options": [
+      "きおん (키온)",
+      "きうん (키운)",
+      "がいおん (가이온)",
+      "たいおん (타이온)"
+    ],
+    "ans": 0,
+    "mnemonic": "기후·기온의 '기(気: 키)' + 온도(温: 온) = 키온(きおん)!\n뜻: 갑자기 기온이 내려가서 추워졌다.",
+    "rule": "気(き) + 温(おん). 体温(たいおん: 체온)과 한자 짝꿍.",
+    "trap": "기운(気運: きうん)과 혼동하지 마세요."
+  },
+  {
+    "id": 14,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "会議の<u>予定</u>が来週に変更された。",
+    "tts": "会議の予定が来週に変更された。",
+    "options": [
+      "よてい (요테-)",
+      "よじょう (요죠-)",
+      "ゆうてい (유-테-)",
+      "りょてい (료테-)"
+    ],
+    "ans": 0,
+    "mnemonic": "미리(予: 요) 정해 둔 것(定: 테이) = 요테이(よてい)!\n뜻: 회의 예정이 다음 주로 변경되었다.",
+    "rule": "予(よ) + 定(てい). 予定通り(よていどおり: 예정대로) 빈출.",
+    "trap": "旅費·旅程(りょてい: 여정)과 첫 글자 予(요) vs 旅(료) 구별."
+  },
+  {
+    "id": 15,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "駅の<u>改札</u>口で友達と待ち合わせた。",
+    "tts": "駅の改札口で友達と待ち合わせた。",
+    "options": [
+      "かいさつ (카이사츠)",
+      "かいふだ (카이후다)",
+      "あらためさつ (아라타메사츠)",
+      "かいぜつ (카이제츠)"
+    ],
+    "ans": 0,
+    "mnemonic": "표를 고쳐(改: 카이) 확인하는 곳(札: 사츠) = 카이사츠(かいさつ)!\n뜻: 역 개찰구에서 친구와 약속하고 만났다.",
+    "rule": "改(かい) + 札(さつの連濁 さつ) → 改札口(かいさつぐち).",
+    "trap": "札을 훈독 'ふだ'로 읽지 않도록 주의하세요."
+  },
+  {
+    "id": 16,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "この薬は食後に<u>服用</u>してください。",
+    "tts": "この薬は食後に服用してください。",
+    "options": [
+      "ふくよう (후쿠요-)",
+      "はくよう (하쿠요-)",
+      "ふくしょう (후쿠쇼-)",
+      "しょくよう (쇼쿠요-)"
+    ],
+    "ans": 0,
+    "mnemonic": "약을 입에 털어 넣듯(服: 후쿠) 복용(用: 요-) = 후쿠요-(ふくよう)!\n뜻: 이 약은 식후에 복용해 주십시오.",
+    "rule": "服(ふく) + 用(よう, 장음). 副作用(ふくさよう: 부작용)도 함께 암기.",
+    "trap": "용(用)의 장음 'う'를 빠뜨리면 오답입니다."
+  },
+  {
+    "id": 17,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "みんなの<u>協力</u>のおかげでイベントが成功した。",
+    "tts": "みんなの協力のおかげでイベントが成功した。",
+    "options": [
+      "きょうりょく (쿄-료쿠)",
+      "きょうりき (쿄-리키)",
+      "ぎょうりょく (교-료쿠)",
+      "こうりょく (코-료쿠)"
+    ],
+    "ans": 0,
+    "mnemonic": "힘을 합쳐(協: 쿄-) 돕는 힘(力: 료쿠) = 쿄-료쿠(きょうりょく)!\n뜻: 모두의 협력 덕분에 이벤트가 성공했다.",
+    "rule": "協(きょう, 장음) + 力(りょく). 協力する(협력하다).",
+    "trap": "앞글자 協은 청음 'きょう'이고 력(力)은 'りょく'입니다."
+  },
+  {
+    "id": 18,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "部屋を<u>掃除</u>してから勉強を始める。",
+    "tts": "部屋を掃除してから勉強を始める。",
+    "options": [
+      "そうじ (소-지)",
+      "そじ (소지)",
+      "そうち (소-치)",
+      "さうじ (사우지)"
+    ],
+    "ans": 0,
+    "mnemonic": "쓸고(掃: 소-) 닦아내는(除: 지) 청소 = 소-지(そうじ)!\n뜻: 방을 청소한 후에 공부를 시작한다.",
+    "rule": "掃(そう, 장음) + 除(じ, 탁음). 掃除機(そうじき: 청소기).",
+    "trap": "除는 탁음 'じ'이며 掃는 장음 'そう'입니다."
+  },
+  {
+    "id": 19,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "<u>最近</u>、日本のアニメに興味がある外国人が多い。",
+    "tts": "最近、日本のアニメに興味がある外国人が多い。",
+    "options": [
+      "さいきん (사이킨)",
+      "さっきん (삿킨)",
+      "さいじん (사이진)",
+      "ちかきん (치카킨)"
+    ],
+    "ans": 0,
+    "mnemonic": "가장 가깝게(最: 사이) 다가온 때(近: 킨) = 사이킨(さいきん)!\n뜻: 최근 일본 애니메이션에 흥미가 있는 외국인이 많다.",
+    "rule": "最(さい) + 近(きん). 最高(さいこう: 최고)·最低(さいてい: 최저)와 最 공통.",
+    "trap": "살균(殺菌: さっきん)과 발음 차이를 구별하세요."
+  },
+  {
+    "id": 20,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 기출 필수어휘",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "新しい<u>経験</u>を積んで成長したい。",
+    "tts": "新しい経験を積んで成長したい。",
+    "options": [
+      "けいけん (케-켄)",
+      "けけん (케켄)",
+      "きょうけん (쿄-켄)",
+      "げいけん (게-켄)"
+    ],
+    "ans": 0,
+    "mnemonic": "겪어(経: 케-) 본 일(験: 켄) = 케-켄(けいけん)!\n뜻: 새로운 경험을 쌓아서 성장하고 싶다.",
+    "rule": "経(けい, 장음) + 験(けん). 経験者(けいけんしゃ: 경험자).",
+    "trap": "経(けい)에서 장음 'い'를 빼면 오답입니다."
+  },
+  {
+    "id": 21,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 형용사",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "この靴は小さくて足が<u>苦しい</u>。",
+    "tts": "この靴は小さくて足が苦しい。",
+    "options": [
+      "くるしい (쿠루시이)",
+      "つらい (츠라이)",
+      "いたい (이타이)",
+      "きびしい (키비시이)"
+    ],
+    "ans": 0,
+    "mnemonic": "숨 막히고 괴로워서 '쿠루~(괴로워)시이~' → 쿠루시이(苦しい)!\n뜻: 이 신발은 작아서 발이 괴롭다/답답하다.",
+    "rule": "苦しい(くるしい: 괴롭다, 육체적·심리적 고통) / 辛い(つらい: 쓰라리다·힘들다).",
+    "trap": "痛い(いたい: 아프다)와 문맥상 차이를 기억하세요."
+  },
+  {
+    "id": 22,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 동사",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "約束の時間を<u>守る</u>ことが大切だ。",
+    "tts": "約束の時間を守ることが大切だ。",
+    "options": [
+      "まもる (마모루)",
+      "もりる (모리루)",
+      "すべる (스베루)",
+      "まざる (마자루)"
+    ],
+    "ans": 0,
+    "mnemonic": "소중한 약속을 '마모(지켜)루~' → 마모루(守る)!\n뜻: 약속 시간을 지키는 것이 중요하다.",
+    "rule": "守る(まもる: 지키다·보호하다). 留守番(るすばん: 집을 지킴).",
+    "trap": "1그룹 동사이므로 ます형은 守ります(まもります)입니다."
+  },
+  {
+    "id": 23,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 동사",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "窓を開けて新鮮な空気を<u>吸う</u>。",
+    "tts": "窓を開けて新鮮な空気を吸う。",
+    "options": [
+      "すう (스우)",
+      "ふく (후쿠)",
+      "ぬう (누우)",
+      "うう (우우)"
+    ],
+    "ans": 0,
+    "mnemonic": "공기·담배를 '스~욱' 빨아들이다 = 스우(吸う)!\n뜻: 창문을 열고 신선한 공기를 들이마시다.",
+    "rule": "吸う(すう: 들이마시다·흡입하다 · 1그룹 동사).",
+    "trap": "吹く(ふく: 불다)와 한자 모양을 혼동하지 마세요."
+  },
+  {
+    "id": 24,
+    "cat": "KANJI",
+    "catLabel": "한자읽기 · 훈독 동사",
+    "guide": "밑줄 친 단어의 올바른 읽기를 고르십시오.",
+    "stem": "間違いに<u>気づいて</u>、すぐに直した。",
+    "tts": "間違いに気づいて、すぐに直した。",
+    "options": [
+      "きづいて (키즈이테)",
+      "きついて (키츠이테)",
+      "きどいて (키도이테)",
+      "きぶいて (키부이테)"
+    ],
+    "ans": 0,
+    "mnemonic": "마음(気)이 닿아(付く) 깨닫다 = 키즈쿠(気づく) → て형 'きづいて'!\n뜻: 실수를 깨닫고 곧바로 고쳤다.",
+    "rule": "気づく(きづく: 깨닫다·눈치채다). 조사 'に'와 함께 쓰임(間違いに気づく).",
+    "trap": "付(つく)이 연탁되어 탁음 'づ'로 읽습니다."
+  },
+  {
+    "id": 25,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 001 · 시간 경계",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "昨日、寝ている（　　　）地震がありました。",
+    "tts": "昨日、寝ている間に地震がありました。",
+    "options": [
+      "あいだ",
+      "あいだに",
+      "ながら",
+      "まま"
+    ],
+    "ans": 1,
+    "mnemonic": "자는 긴 시간 속 '딱 한 순간(に)' 지진 발생! → あいだに!\n뜻: 어제 자고 있는 동안에 지진이 있었습니다.",
+    "rule": "• 〜あいだ: 기간 내내 지속\n• 〜あいだに: 기간 중 특정 시점의 단발 사건 발생",
+    "trap": "뒤에 단발성 사건(지진이 있었다)이 왔으므로 'に'가 붙은 あいだに가 정답입니다."
+  },
+  {
+    "id": 26,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 004 · 변화 전 시점",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "パパが帰ってこない（　　　）全部食べちゃおうよ。",
+    "tts": "パパが帰ってこないうちに全部食べちゃおうよ。",
+    "options": [
+      "うちに",
+      "あとで",
+      "おかげで",
+      "とたんに"
+    ],
+    "ans": 0,
+    "mnemonic": "아빠가 돌아오기 전(안쪽 시간 うち)에 후딱 먹자! → 〜ないうちに!\n뜻: 아빠가 돌아오기 전에 전부 먹어 버리자.",
+    "rule": "접속: [동사 ない형] + うちに = '~하기 전에 / ~하지 않은 상태일 때'.",
+    "trap": "帰ってこない(부정형) 뒤에 とたんに(た형 접속)는 올 수 없습니다."
+  },
+  {
+    "id": 27,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 036 · 양태 vs 전문",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "空が暗くなってきましたよ。もうすぐ雨が（　　　）ですね。",
+    "tts": "空が暗くなってきましたよ。もうすぐ雨が降りそうですね。",
+    "options": [
+      "降るそう",
+      "降りそう",
+      "降ったそう",
+      "降らないそう"
+    ],
+    "ans": 1,
+    "mnemonic": "하늘을 보고 직감할 땐 'ます 어간(降り) + そうだ'!\n뜻: 하늘이 어두워졌어요. 이제 곧 비가 올 것 같네요.",
+    "rule": "• 양태(~할 것 같다): [동사 ます 어간] + そうだ → 降りそうだ\n• 전문(~라고 한다): [보통형] + そうだ → 降るそうだ",
+    "trap": "직접 보고 판단하는 양태 표현이므로 ます 어간 '降り'를 고릅니다."
+  },
+  {
+    "id": 28,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 012 · 부분 부정",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "高いレストランだからといって、料理が（　　　）おいしいとは言えない。",
+    "tts": "高いレストランだからといって、料理が必ずしもおいしいとは言えない。",
+    "options": [
+      "必ずしも",
+      "きっと",
+      "絶対に",
+      "ぜひ"
+    ],
+    "ans": 0,
+    "mnemonic": "必ずしも + 부정어(〜とは言えない) = '반드시 ~인 것은 아니다'!\n뜻: 비싼 레스토랑이라고 해서 요리가 반드시 맛있는 것은 아니다.",
+    "rule": "호응 부사 공식: 必ずしも + 〜ない / 〜わけではない / 〜とは言えない.",
+    "trap": "きっと는 긍정 추측과 어울리며, 必ずしも는 문장 끝 부정과 호응합니다."
+  },
+  {
+    "id": 29,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 016 · 동작 완수",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "量が多すぎて、一人ではとても食べ（　　　）。",
+    "tts": "量が多すぎて、一人ではとても食べきれません。",
+    "options": [
+      "きれます",
+      "きれません",
+      "だします",
+      "終わります"
+    ],
+    "ans": 1,
+    "mnemonic": "'〜きる'는 끝까지 다 해내다! 너무 많아서 다 못 먹음 → 食べきれません!\n뜻: 양이 너무 많아서 혼자서는 도저히 다 먹을 수 없습니다.",
+    "rule": "접속: [동사 ます 어간(食べ)] + きれる(다 할 수 있다) / きれない(다 못 하다).",
+    "trap": "とても(도저히)가 앞에 있으므로 부정형 きれません을 선택합니다."
+  },
+  {
+    "id": 30,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 018 · 비판·불만",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "部長は自分が仕事ができない（　　　）、部下には厳しい。",
+    "tts": "部長は自分が仕事ができないくせに、部下には厳しい。",
+    "options": [
+      "おかげで",
+      "くせに",
+      "ために",
+      "とおりに"
+    ],
+    "ans": 1,
+    "mnemonic": "'버릇(くせ) 주제에!' 남의 모순·불만을 비난할 때 쓰는 구어 → くせに!\n뜻: 부장은 자기가 일을 못 하는 주제에 부하에게는 엄격하다.",
+    "rule": "접속: [보통형] + くせに / [な형용사 な / 명사 の] + くせに.",
+    "trap": "부정적 비판 맥락이므로 おかげで(덕분에)는 오답입니다."
+  },
+  {
+    "id": 31,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 035 · 부정적 원인",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "風邪をひいている（　　　）、何を食べてもおいしく感じない。",
+    "tts": "風邪をひいているせいで、何を食べてもおいしく感じない。",
+    "options": [
+      "おかげで",
+      "せいで",
+      "ばかりに",
+      "わりに"
+    ],
+    "ans": 1,
+    "mnemonic": "나쁜 결과의 원인은 'せいで(~탓에)'!\n뜻: 감기에 걸려 있는 탓에 무엇을 먹어도 맛있게 느껴지지 않는다.",
+    "rule": "접속: [보통형] + せいで / [な형용사 な / 명사 の] + せいで.",
+    "trap": "맛없다는 부정적 결과이므로 せいで를 씁니다."
+  },
+  {
+    "id": 32,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 044 · 직후 발생",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "赤ちゃんはその男の人を見た（　　　）泣き出した。",
+    "tts": "赤ちゃんはその男の人を見たとたんに泣き出した。",
+    "options": [
+      "とたんに",
+      "うちに",
+      "ながら",
+      "まえに"
+    ],
+    "ans": 0,
+    "mnemonic": "보자마자 순식간에! '동사 た형 + とたんに'!\n뜻: 아기는 그 남자를 보자마자 울기 시작했다.",
+    "rule": "접속: [동사 た형(見た)] + とたん(に) = '~하자마자'.",
+    "trap": "とたんに 앞에는 반드시 동사 た형(과거형)이 옵니다."
+  },
+  {
+    "id": 33,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 061 · 필수 선행조건",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "日本では20歳になって（　　　）お酒は飲めません。",
+    "tts": "日本では20歳になってからでないとお酒は飲めません。",
+    "options": [
+      "からでないと",
+      "ばかりでなく",
+      "にしたがって",
+      "としても"
+    ],
+    "ans": 0,
+    "mnemonic": "'~하고 나서(てから)가 아니면(でないと) 안 된다!' 선행 조건 강조!\n뜻: 일본에서는 스무 살이 된 후가 아니면 술을 마실 수 없습니다.",
+    "rule": "접속: [동사 て형] + からでないと + [부정 표현].",
+    "trap": "뒤가 飲めません(불가)이므로 선행 조건을 거는 からでないと가 맞습니다."
+  },
+  {
+    "id": 34,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 096 · 대조·비교",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "姉はおとなしい性格な（　　　）、妹は活発だ。",
+    "tts": "姉はおとなしい性格なのに対して、妹は活発だ。",
+    "options": [
+      "のに対して",
+      "にとって",
+      "について",
+      "によって"
+    ],
+    "ans": 0,
+    "mnemonic": "언니(얌전) ↔ 여동생(활발) 반대 대조! '~인 데 반해' = なのに対して!\n뜻: 언니는 얌전한 성격인 데 반해 여동생은 활발하다.",
+    "rule": "접속: [동사/い형용사 + の] + に対して / [な형용사/명사 + なの] + に対して.",
+    "trap": "にとって(~에게), について(~에 관해), によって(~에 의해)와 구별!"
+  },
+  {
+    "id": 35,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 104 · 역접 접속",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "待ち合わせの時間は9時（　　　）、彼はまだ来ません。",
+    "tts": "待ち合わせの時間は9時なのに、彼はまだ来ません。",
+    "options": [
+      "なので",
+      "なのに",
+      "だから",
+      "からには"
+    ],
+    "ans": 1,
+    "mnemonic": "명사/な형용사 뒤 역접('~인데도')은 'だ'를 'な'로 바꿔서 'なのに'!\n뜻: 만나기로 한 시간은 9시인데도 그는 아직 오지 않습니다.",
+    "rule": "접속: [명사 / な형용사 어간] + なのに (9時だ → 9時なのに).",
+    "trap": "9時だのに(X)처럼 'だ'를 그대로 두면 오답입니다."
+  },
+  {
+    "id": 36,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 119 · 추측 vs 전형성",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "君たちは兄弟（　　　）ね。とてもよく似ている。",
+    "tts": "君たちは兄弟らしいね。とてもよく似ている。",
+    "options": [
+      "らしい",
+      "ようだ",
+      "そうだ",
+      "はずだ"
+    ],
+    "ans": 0,
+    "mnemonic": "명사 뒤에 'の' 없이 바로 붙는 추측·전형성 표현 = 'らしい'!\n뜻: 너희들은 형제인 것 같아. 매우 잘 닮았어.",
+    "rule": "명사 + らしい(의미: ① ~답다 ② ~인 것 같다). ようだ/はずだ는 'の' 필요.",
+    "trap": "兄弟ようだ(X)는 'の'가 빠졌으므로 틀립니다."
+  },
+  {
+    "id": 37,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 120 · 납득·결론",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "今日は日曜日か。どうりで道が渋滞する（　　　）。",
+    "tts": "今日は日曜日か。どうりで道が渋滞するわけだ。",
+    "options": [
+      "わけだ",
+      "わけではない",
+      "わけがない",
+      "べきだ"
+    ],
+    "ans": 0,
+    "mnemonic": "'どうりで(어쩐지)' 나오면 문장 끝은 'わけだ(~할 만하네/~한 셈이다)'!\n뜻: 오늘 일요일인가? 어쩐지 길이 정체될 만하네.",
+    "rule": "호응 공식: どうりで + 〜わけだ.",
+    "trap": "わけがない(강한 부정)는 '어쩐지'와 호응하지 않습니다."
+  },
+  {
+    "id": 38,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 129 · 사역수동",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "電車の事故があって、駅で1時間も（　　　）。",
+    "tts": "電車の事故があって、駅で1時間も待たされました。",
+    "options": [
+      "待たせました",
+      "待たされました",
+      "待ってあげました",
+      "待ってくれました"
+    ],
+    "ans": 1,
+    "mnemonic": "내 뜻과 무관하게 어쩔 수 없이 당함 = 사역수동 '待たされました'!\n뜻: 전철 사고가 있어서 역에서 1시간이나 어쩔 수 없이 기다렸습니다.",
+    "rule": "待つ(1그룹) → 사역수동 축약 '待たされる' → 待たされました.",
+    "trap": "待たせました는 '내가 남을 기다리게 했다'는 뜻입니다."
+  },
+  {
+    "id": 39,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · 비례 변화",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "日本語を勉強する（　　　）、わかる言葉が増えてきた。",
+    "tts": "日本語を勉強するにしたがって、わかる言葉が増えてきた。",
+    "options": [
+      "にしたがって",
+      "にかかわらず",
+      "につれて",
+      "にしても"
+    ],
+    "ans": 0,
+    "mnemonic": "공부할수록(〜にしたがって/につれて) 비례해서 늘어난다!\n뜻: 일본어를 공부함에 따라 이해하는 단어가 늘어 왔다.",
+    "rule": "접속: [동사 사전형(勉強する)] + にしたがって / につれて = '~함에 따라'.",
+    "trap": "にかかわらず(~와 상관없이)는 비례 변화가 아니라 무관함을 나타냅니다."
+  },
+  {
+    "id": 40,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · 결과·상태 유지",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "電気をつけた（　　　）寝てしまった。",
+    "tts": "電気をつけたまま寝てしまった。",
+    "options": [
+      "まま",
+      "ばかり",
+      "ところ",
+      "はず"
+    ],
+    "ans": 0,
+    "mnemonic": "불을 켠 상태 그대로 잠들어 버림! '동사 た형 + まま'!\n뜻: 불을 켠 채로 잠들어 버렸다.",
+    "rule": "접속: [동사 た형 / ない형 / 명사 の] + まま = '~한 채로'.",
+    "trap": "ばかり(~뿐), ところ(~하려는 참)와 접속·의미 모두 다릅니다."
+  },
+  {
+    "id": 41,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · 직전·진행·직후",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "ちょうど今、晩ご飯を食べ終わった（　　　）です。",
+    "tts": "ちょうど今、晩ご飯を食べ終わったところです。",
+    "options": [
+      "ところ",
+      "わけ",
+      "はず",
+      "つもり"
+    ],
+    "ans": 0,
+    "mnemonic": "た형(食べ終わった) + ところ = '방금 막 ~한 참이다'!\n뜻: 마침 지금 저녁 식사를 막 끝낸 참입니다.",
+    "rule": "• 동사 원형 + ところ: 막 ~하려는 참\n• 동사 ている + ところ: ~하고 있는 중\n• 동사 た형 + ところ: 방금 막 ~한 참",
+    "trap": "먹고 끝난 시점이므로 'た형(食べ終わった) + ところ'가 정답입니다."
+  },
+  {
+    "id": 42,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · 당연한 기대",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "毎日練習しているんだから、試合に勝てる（　　　）。",
+    "tts": "毎日練習しているんだから、試合に勝てるはずだ。",
+    "options": [
+      "はずだ",
+      "わけがない",
+      "かもしれない",
+      "べきではない"
+    ],
+    "ans": 0,
+    "mnemonic": "근거가 탄탄해서 '당연히 ~할 것이다' = 'はずだ'!\n뜻: 매일 연습하고 있으니까 시합에서 이길 수 있을 것이다.",
+    "rule": "접속: [보통형] + はずだ / [な형용사 な / 명사 の] + はずだ.",
+    "trap": "부정일 때는 'はずがない(리 없다)'로 씁니다."
+  },
+  {
+    "id": 43,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · 가능성 반반",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "明日は雨が降る（　　　）ので、傘を持っていったほうがいい。",
+    "tts": "明日は雨が降るかもしれないので、傘を持っていったほうがいい。",
+    "options": [
+      "かもしれない",
+      "にちがいない",
+      "にきまっている",
+      "わけがない"
+    ],
+    "ans": 0,
+    "mnemonic": "'~일지도 모른다' 50:50 추측 = 'かもしれない'!\n뜻: 내일은 비가 올지도 모르니 우산을 가져가는 게 좋다.",
+    "rule": "접속: [보통형] + かもしれない (명사·な형용사는 'だ' 생략 가능).",
+    "trap": "にちがいない·にきまっている은 '틀림없다'로 확신도가 정반대입니다."
+  },
+  {
+    "id": 44,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · 목적(~기 위해서)",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "日本語のニュースがわかる（　　　）、毎日漢字を覚えている。",
+    "tts": "日本語のニュースがわかるように、毎日漢字を覚えている。",
+    "options": [
+      "ように",
+      "ために",
+      "そうに",
+      "そうにない"
+    ],
+    "ans": 0,
+    "mnemonic": "앞 동사가 가능형(わかる)·자동사·부정일 때는 '~하도록/위해서' = 'ように'!\n뜻: 일본어 뉴스를 이해할 수 있도록 매일 한자를 외우고 있다.",
+    "rule": "• [의지동사 원형] + ために\n• [가능동사·자동사·부정] + ように",
+    "trap": "わかる(가능동사) 앞이므로 ために 대신 ように를 씁니다."
+  },
+  {
+    "id": 45,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · ~에도 불구하고",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "薬を飲んだ（　　　）、熱が下がらない。",
+    "tts": "薬を飲んだのに、熱が下がらない。",
+    "options": [
+      "のに",
+      "ので",
+      "ため",
+      "から"
+    ],
+    "ans": 0,
+    "mnemonic": "약을 먹었는데도(기대 반전·유감) 열이 안 내림 → 'のに'!\n뜻: 약을 먹었는데도 열이 내려가지 않는다.",
+    "rule": "접속: [보통형] + のに / [な형용사 な / 명사 な] + のに.",
+    "trap": "ので·から는 원인/이유이므로 열이 안 내린 것과 모순됩니다."
+  },
+  {
+    "id": 46,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · ~할수록 더",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "この小説は読めば読む（　　　）おもしろくなる。",
+    "tts": "この小説は読めば読むほどおもしろくなる。",
+    "options": [
+      "ほど",
+      "だけ",
+      "ばかり",
+      "しか"
+    ],
+    "ans": 0,
+    "mnemonic": "'~면 ~할수록' 공식 = [가정형(読めば) + 동사원형(読む) + ほど]!\n뜻: 이 소설은 읽으면 읽을수록 재미있어진다.",
+    "rule": "공식: [동사 가정형 + 동사 원형] + ほど + [비교급/변화 표현].",
+    "trap": "だけ(~만큼), しか(~밖에 + 부정)와 혼동하지 마세요."
+  },
+  {
+    "id": 47,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · ~조차도",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "忙しすぎて、昼ご飯を食べる時間（　　　）ない。",
+    "tts": "忙しすぎて、昼ご飯を食べる時間さえない。",
+    "options": [
+      "さえ",
+      "しか",
+      "だけ",
+      "ばかり"
+    ],
+    "ans": 0,
+    "mnemonic": "밥 먹을 시간 '조차' 없다! 극단적 예시 강조 = 'さえ'!\n뜻: 너무 바빠서 점심 먹을 시간조차 없다.",
+    "rule": "명사 + さえ(〜ない) = '~조차 (~없다)'.",
+    "trap": "しか는 반드시 뒤에 부정어와 결합하며 '단 ~밖에'라는 한정을 뜻합니다."
+  },
+  {
+    "id": 48,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · ~한 끝에",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "いろいろ考えた（　　　）、会社をやめることにした。",
+    "tts": "いろいろ考えたすえに、会社をやめることにした。",
+    "options": [
+      "すえに",
+      "ために",
+      "おかげで",
+      "わりに"
+    ],
+    "ans": 0,
+    "mnemonic": "오랜 고민과 과정 끝에 내린 결론 = '동사 た형 + すえに'!\n뜻: 이것저것 고민한 끝에 회사를 그만두기로 했다.",
+    "rule": "접속: [동사 た형(考えた)] + すえ(に) / [명사 + の] + すえ(に).",
+    "trap": "오랜 시간·노력 끝에 도달한 결과에 주로 쓰입니다."
+  },
+  {
+    "id": 49,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · ~하는 편이 낫다",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "風邪気味だから、今日は早く帰った（　　　）。",
+    "tts": "風邪気味だから、今日は早く帰ったほうがいい。",
+    "options": [
+      "ほうがいい",
+      "はずだ",
+      "わけだ",
+      "ようだ"
+    ],
+    "ans": 0,
+    "mnemonic": "조언·권고할 때 '~하는 편이 좋다' = 'た형 + ほうがいい'!\n뜻: 감기 기운이 있으니까 오늘은 일찍 돌아가는 편이 좋다.",
+    "rule": "• 권고·추천: [동사 た형] + ほうがいい\n• 하지 말라는 조언: [동사 ない형] + ほうがいい",
+    "trap": "일찍 '가라'는 권고이므로 た형(帰った) + ほうがいい가 자연스럽습니다."
+  },
+  {
+    "id": 50,
+    "cat": "GRAMMAR",
+    "catLabel": "문법 · ~기로 결정하다",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "来月から毎朝ジョギングをすることに（　　　）。",
+    "tts": "来月から毎朝ジョギングをすることにした。",
+    "options": [
+      "した",
+      "なった",
+      "あった",
+      "いった"
+    ],
+    "ans": 0,
+    "mnemonic": "내가 스스로 결심·선택할 땐 '〜ことにする', 외적 상황·규칙으로 결정될 땐 '〜ことになる'!\n뜻: 다음 달부터 매일 아침 조깅을 하기로 했다.",
+    "rule": "• 〜ことにする: 화자의 의지적 결정\n• 〜ことになる: 자연스러운 흐름·외부 결정",
+    "trap": "주어가 '나(스스로 다짐)'이므로 した(ことにした)가 정답입니다."
+  },
+  {
+    "id": 51,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 특수 존경어",
+    "guide": "주어(선생님)에 알맞은 높임 표현을 고르십시오.",
+    "stem": "明日の午後は研究室に（　　　）か。",
+    "tts": "明日の午後は研究室にいらっしゃいますか。",
+    "options": [
+      "いらっしゃいます",
+      "おります",
+      "まいります",
+      "いたします"
+    ],
+    "ans": 0,
+    "mnemonic": "선생님(상대)이 계시다/오시다/가시다 = いらっしゃる!\n뜻: 내일 오후에는 연구실에 계십니까?",
+    "rule": "존경어: いらっしゃる (いる·行く·来る 높임) / 겸양어: おる·まいる.",
+    "trap": "상대방에게 겸양어 おります를 쓰면 실례입니다."
+  },
+  {
+    "id": 52,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 특수 존경어",
+    "guide": "점원이 손님에게 묻는 상황입니다. 알맞은 것을 고르십시오.",
+    "stem": "AセットとBセットのどちらに（　　　）か。",
+    "tts": "AセットとBセットのどちらになさいますか。",
+    "options": [
+      "なさいます",
+      "いたします",
+      "申します",
+      "伺います"
+    ],
+    "ans": 0,
+    "mnemonic": "손님이 '하다(する)'를 높일 땐 'なさる' → なさいますか!\n뜻: A세트와 B세트 중 어느 쪽으로 하시겠습니까?",
+    "rule": "する의 존경어: なさる / 겸양어: いたす.",
+    "trap": "いたします는 내가 할 때 쓰는 겸양어입니다."
+  },
+  {
+    "id": 53,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 특수 존경어",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "インターネットに40年以上の歴史があることを（　　　）ですか。",
+    "tts": "インターネットに40年以上の歴史があることをご存じですか。",
+    "options": [
+      "ご存じ",
+      "存じ上げて",
+      "拝見して",
+      "伺って"
+    ],
+    "ans": 0,
+    "mnemonic": "상대방이 '알고 계시다(知っている)' = ご存じだ!\n뜻: 인터넷에 40년 이상의 역사가 있는 것을 알고 계십니까?",
+    "rule": "존경어(상대가 앎): ご存じだ / 겸양어(내가 앎): 存じる·存じ上げる.",
+    "trap": "知っている의 존경어는 ご存じだ가 표준 표현입니다."
+  },
+  {
+    "id": 54,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 보기(見る) 높임",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "先生が西田さんの論文が載っている雑誌を（　　　）、ほめてくださった。",
+    "tts": "先生が西田さんの論文が載っている雑誌をご覧になって、ほめてくださった。",
+    "options": [
+      "ご覧になって",
+      "拝見して",
+      "お目にかかって",
+      "召し上がって"
+    ],
+    "ans": 0,
+    "mnemonic": "선생님이 잡지를 '보시다(見る)' = ご覧になる!\n뜻: 선생님이 니시다 씨의 논문이 실린 잡지를 보시고 칭찬해 주셨다.",
+    "rule": "見る의 존경어: ご覧になる / 겸양어: 拝見する.",
+    "trap": "주어가 '先生が(선생님이)'이므로 겸양어 拝見して는 오답입니다."
+  },
+  {
+    "id": 55,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 말하기(言う) 높임",
+    "guide": "점원이 손님에게 안내하는 말입니다. 알맞은 것을 고르십시오.",
+    "stem": "ご希望のサイズが見つからなければ、いつでも（　　　）ください。",
+    "tts": "ご希望のサイズが見つからなければ、いつでもおっしゃってください。",
+    "options": [
+      "おっしゃって",
+      "申して",
+      "伺って",
+      "参って"
+    ],
+    "ans": 0,
+    "mnemonic": "손님이 '말씀하시다(言う)' = おっしゃる → おっしゃってください!\n뜻: 원하시는 사이즈를 찾지 못하시면 언제든 말씀해 주세요.",
+    "rule": "言う의 존경어: おっしゃる / 겸양어: 申す·申し上げる.",
+    "trap": "申してください는 주체 방향이 맞지 않습니다."
+  },
+  {
+    "id": 56,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 겸양어(방문·여쭙기)",
+    "guide": "학생이 선생님께 말하는 상황입니다. 알맞은 것을 고르십시오.",
+    "stem": "授業の後、先生の研究室に（　　　）もよろしいでしょうか。",
+    "tts": "授業の後、先生の研究室にうかがってもよろしいでしょうか。",
+    "options": [
+      "うかがって",
+      "いらっしゃって",
+      "なさって",
+      "くださって"
+    ],
+    "ans": 0,
+    "mnemonic": "내가 선생님 연구실에 '찾아뵙다 / 여쭙다' = 伺う(うかがう)!\n뜻: 수업 후에 선생님의 연구실에 찾아뵈어도 될까요?",
+    "rule": "伺う: 聞く·行く·来る의 겸양어.",
+    "trap": "내가 가는 동작이므로 존경어 いらっしゃって 대신 겸양어 うかがって를 씁니다."
+  },
+  {
+    "id": 57,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 겸양어(만나 뵙다)",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "まさかこのパーティーで先生に（　　　）とは思いませんでした。",
+    "tts": "まさかこのパーティーで先生にお目にかかるとは思いませんでした。",
+    "options": [
+      "お目にかかる",
+      "ご覧になる",
+      "おっしゃる",
+      "くださる"
+    ],
+    "ans": 0,
+    "mnemonic": "선생님을 직접 '만나 뵙다(会う)' = お目にかかる!\n뜻: 설마 이 파티에서 선생님을 만나 뵐 줄은 생각지 못했습니다.",
+    "rule": "会う의 겸양어 관용구: お目にかかる (〜にお目にかかる).",
+    "trap": "만나다(会う)의 겸양어이므로 ご覧になる·おっしゃる는 뜻이 다릅니다."
+  },
+  {
+    "id": 58,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 겸양 공식(お〜する)",
+    "guide": "학생이 선생님께 책을 빌리는 상황입니다. 알맞은 것을 고르십시오.",
+    "stem": "先生、この本をあさってまで（　　　）もよろしいでしょうか。",
+    "tts": "先生、この本をあさってまでお借りしてもよろしいでしょうか。",
+    "options": [
+      "お借りして",
+      "お借りになって",
+      "貸してくださって",
+      "お貸しして"
+    ],
+    "ans": 0,
+    "mnemonic": "내가 물건을 '빌리다(借りる)' = お + 연용형(借り) + する!\n뜻: 선생님, 이 책을 모레까지 빌려도 될까요?",
+    "rule": "겸양 공식: [お + 동사 ます 어간 + する].",
+    "trap": "お貸しして는 '내가 빌려드리다'라는 반대 의미입니다."
+  },
+  {
+    "id": 59,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 회사 전화 응대",
+    "guide": "회사 직원이 외부 거래처 전화를 받은 상황입니다. 알맞은 것을 고르십시오.",
+    "stem": "はい、営業部の中川が（　　　）ので、今、代わります。",
+    "tts": "はい、営業部の中川がおりますので、今、代わります。",
+    "options": [
+      "おります",
+      "いらっしゃいます",
+      "ございます",
+      "なさいます"
+    ],
+    "ans": 0,
+    "mnemonic": "외부인 앞에서는 자사 직원도 낮춘다! '우리 쪽 사람이 있다' = おります!\n뜻: 네, 영업부 나카가와가 자리에 있으니 지금 바꿔 드리겠습니다.",
+    "rule": "외부 고객·거래처 앞에서는 사내 상사·동료에게도 겸양어(おります) 사용.",
+    "trap": "사내 동료라고 존경어 いらっしゃいます를 쓰지 않도록 주의하세요."
+  },
+  {
+    "id": 60,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 정중 의뢰",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "おすすめの場所があったら、教えて（　　　）。",
+    "tts": "おすすめの場所があったら、教えていただけませんか。",
+    "options": [
+      "いただけませんか",
+      "差し上げませんか",
+      "まいりませんか",
+      "いたしませんか"
+    ],
+    "ans": 0,
+    "mnemonic": "'~해 주시지 않겠습니까?' 정중 부탁 = 〜ていただけませんか!\n뜻: 추천할 만한 장소가 있다면 가르쳐 주시지 않겠습니까?",
+    "rule": "〜てもらう → 가능 〜てもらえる → 겸양 정중 의문 〜ていただけませんか.",
+    "trap": "差し上げる는 '내가 드리다'이므로 부탁 표현이 아닙니다."
+  },
+  {
+    "id": 61,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 먹다/마시다 존경",
+    "guide": "손님에게 식사나 음료를 권할 때 알맞은 표현을 고르십시오.",
+    "stem": "冷めないうちに、どうぞたくさん（　　　）ください。",
+    "tts": "冷めないうちに、どうぞめしあがってください。",
+    "options": [
+      "めしあがって",
+      "いただいて",
+      "うかがって",
+      "おって"
+    ],
+    "ans": 0,
+    "mnemonic": "손님·윗사람이 '드시다(食べる·飲む)' = めしあがる!\n뜻: 식기 전에 부디 많이 드십시오.",
+    "rule": "• 존경어(상대가 먹음/마심): 召し上がる(めしあがる)\n• 겸양어(내가 먹음/마심): いただく",
+    "trap": "いただいて는 내가 받을 때·먹을 때 쓰는 겸양어입니다."
+  },
+  {
+    "id": 62,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 주다(くれる) 존경",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "先生はいつも親切にアドバイスを（　　　）。",
+    "tts": "先生はいつも親切にアドバイスをくださいます。",
+    "options": [
+      "くださいます",
+      "さしあげます",
+      "いただきます",
+      "まいります"
+    ],
+    "ans": 0,
+    "mnemonic": "윗사람(선생님)이 나에게 '주다(くれる)' = くださる → くださいます!\n뜻: 선생님께서는 언제나 친절하게 조언을 해 주십니다.",
+    "rule": "くれる의 존경어: くださる (ます형: くださいます).",
+    "trap": "さしあげます는 내가 윗사람에게 드릴 때 쓰는 겸양어입니다."
+  },
+  {
+    "id": 63,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 〜ていらっしゃる",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "今、田中先生は会議室で（　　　）から、後で来てください。",
+    "tts": "今、田中先生は会議室で話していらっしゃるから、後で来てください。",
+    "options": [
+      "話していらっしゃる",
+      "話しておる",
+      "話していただく",
+      "話してさしあげる"
+    ],
+    "ans": 0,
+    "mnemonic": "선생님이 현재 진행 중인 동작('〜ている')을 높일 때 = 〜ていらっしゃる!\n뜻: 지금 다나카 선생님께서는 회의실에서 이야기하고 계시니까 나중에 오세요.",
+    "rule": "〜ている의 존경 표현 = 〜ていらっしゃる.",
+    "trap": "주어가 田中先生이므로 겸양 표현은 맞지 않습니다."
+  },
+  {
+    "id": 64,
+    "cat": "KEIGO",
+    "catLabel": "경어 · 〜（さ）せていただく",
+    "guide": "발표 순서를 양해 구하며 말하는 표현입니다. 알맞은 것을 고르십시오.",
+    "stem": "それでは、私から先に発表を（　　　）。",
+    "tts": "それでは、私から先に発表させていただきます。",
+    "options": [
+      "させていただきます",
+      "いらっしゃいます",
+      "ご覧になります",
+      "おっしゃいます"
+    ],
+    "ans": 0,
+    "mnemonic": "상대 허락·배려를 받아 내가 어떤 행동을 할 때 = 〜（さ）せていただく!\n뜻: 그럼 저부터 먼저 발표하겠습니다.",
+    "rule": "사역형 + いただく = 정중한 허락·양해 표현.",
+    "trap": "1그룹 동사는 あ단 + せていただく, 2그룹 동사는 させていただく를 씁니다."
+  },
+  {
+    "id": 65,
+    "cat": "KEIGO",
+    "catLabel": "지시어 · 문맥(コンテクスト)",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "A: 「昨日、京都へ旅行に行ってきました。」\nB: 「（　　　）は楽しかったですか。」",
+    "tts": "それは楽しかったですか。",
+    "options": [
+      "それ",
+      "これ",
+      "あれ",
+      "どれ"
+    ],
+    "ans": 0,
+    "mnemonic": "상대방이 방금 말한 내용·사물을 가리킬 때는 'そ系(それ·その)'!\n뜻: B: 「그거(그 여행)는 즐거웠습니까?」",
+    "rule": "코소아도 문맥 법칙: 상대방 발화 내용·정보를 지칭할 때 'そ' 계열 사용.",
+    "trap": "내 손에 쥐고 있는 물건은 これ, 둘 다 아는 먼 기억은 あれ입니다."
+  },
+  {
+    "id": 66,
+    "cat": "KEIGO",
+    "catLabel": "지시어 · 화자·청자 거리",
+    "guide": "상대방 손에 들려 있는 가방을 가리킬 때 알맞은 것을 고르십시오.",
+    "stem": "Aさん、そのかばんは（　　　）のですか。",
+    "tts": "Aさん、そのかばんはどちらのですか。",
+    "options": [
+      "どちら",
+      "ここ",
+      "あそこ",
+      "だれ"
+    ],
+    "ans": 0,
+    "mnemonic": "어느 쪽(회사·브랜드·사람) 것인지 정중히 물을 때는 'どちら'!\n뜻: A 씨, 그 가방은 어느 쪽(어디) 것입니까?",
+    "rule": "どこ(어디 장소)보다 정중하거나 소속·선택지를 물을 때 どちら 사용.",
+    "trap": "장소 자체를 묻는 것이 아니라 '어느 곳의 물건인지' 소속을 묻는 문장입니다."
+  },
+  {
+    "id": 67,
+    "cat": "KEIGO",
+    "catLabel": "지시어 · こんな/そんな/あんな",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "「こんなに難しい問題、解けませんよ！」\n「（　　　）に弱音を吐かないで、もう少し考えてみよう。」",
+    "tts": "そんなに弱音を吐かないで、もう少し考えてみよう。",
+    "options": [
+      "そんな",
+      "こんな",
+      "あんな",
+      "どんな"
+    ],
+    "ans": 0,
+    "mnemonic": "상대가 방금 보인 태도·말(약한 소리)을 받아칠 때는 'そんな'!\n뜻: 「그렇게 약한 소리 하지 말고 조금 더 생각해 보자.」",
+    "rule": "상대의 말·행동·상태를 받아 칠 때 そ계열(そんなに) 사용.",
+    "trap": "どんな는 '어떤'이라는 의문 연체사입니다."
+  },
+  {
+    "id": 68,
+    "cat": "KEIGO",
+    "catLabel": "지시어 · こう/そう/ああ",
+    "guide": "괄호 안에 들어갈 가장 알맞은 것을 고르십시오.",
+    "stem": "パソコンの操作がわからないときは、（　　　）してください。",
+    "tts": "パソコンの操作がわからないときは、このようにしてください。",
+    "options": [
+      "このように",
+      "そのように",
+      "あのように",
+      "どのように"
+    ],
+    "ans": 0,
+    "mnemonic": "화자가 직접 시범·방법을 보여주며 '이렇게 해 보세요' 할 때 = このように!\n뜻: 컴퓨터 조작을 모를 때는 이렇게 해 주십시오.",
+    "rule": "화자가 직접 제시하거나 눈앞에서 보여주는 방식은 こ계열(このように).",
+    "trap": "どのように는 '어떻게'라는 의문 표현입니다."
+  },
+  {
+    "id": 69,
+    "cat": "KEIGO",
+    "catLabel": "실전회화 · 거절·사양",
+    "guide": "권유를 정중히 거절할 때 가장 자연스러운 표현을 고르십시오.",
+    "stem": "A: 「コーヒーでも飲みませんか。」\nB: 「すみません、今はちょっと……。」",
+    "tts": "すみません、今はちょっと。",
+    "options": [
+      "今はちょっと（사양·거절 완곡）",
+      "今すぐ飲みます（즉시 수락）",
+      "絶対いやです（직설 거절）",
+      "もういりません（무례한 단절）"
+    ],
+    "ans": 0,
+    "mnemonic": "일본 회화에서 'ちょっと……'는 말끝을 흐리며 정중히 거절·사양하는 핵심 시그널!\n뜻: B: 「죄송하지만 지금은 좀……(곤란합니다/괜찮습니다).」",
+    "rule": "일본어 회화에서 'ちょっと' 뒤 말줄임표는 완곡한 거절·어려움 표현.",
+    "trap": "문자 그대로 '잠깐'이 아니라 거절 뉘앙스로 쓰이는 경우가 많습니다."
+  },
+  {
+    "id": 70,
+    "cat": "KEIGO",
+    "catLabel": "실전회화 · 맞장구·공감",
+    "guide": "상대의 말에 동의하며 맞장구칠 때 알맞은 표현을 고르십시오.",
+    "stem": "A: 「今日は本当に寒いですね。」\nB: 「（　　　）。冬が来たみたいですね。」",
+    "tts": "本当にそうですね。冬が来たみたいですね。",
+    "options": [
+      "本当にそうですね",
+      "どういたしまして",
+      "おつかれさまでした",
+      "おだいじに"
+    ],
+    "ans": 0,
+    "mnemonic": "상대 의견에 공감하며 맞장구칠 때 = '本当にそうですね(정말 그러네요)'!\n뜻: A: 「오늘은 정말 춥네요.」 B: 「정말 그러네요. 겨울이 온 것 같네요.」",
+    "rule": "공감·동의: そうですね / 本当にそうですね.",
+    "trap": "どういたしまして(천만에요), おだいじに(몸조리 잘하세요)는 상황이 맞지 않습니다."
+  }
+];
+
+let currentCat = "ALL";
+let curIndex = 0;
+let answered = false;
+let results = {};
+let wrongSet = new Set();
+
+function getFilteredList() {
+  if (currentCat === "ALL") return QUESTIONS;
+  if (currentCat === "WRONG") return QUESTIONS.filter(q => wrongSet.has(q.id));
+  return QUESTIONS.filter(q => q.cat === currentCat);
+}
+
+function updateStats() {
+  const list = getFilteredList();
+  const total = QUESTIONS.length;
+  const doneIds = Object.keys(results);
+  const okCount = doneIds.filter(id => results[id] === true).length;
+  const badCount = wrongSet.size;
+  const rate = doneIds.length ? Math.round((okCount / doneIds.length) * 100) : 0;
+
+  document.getElementById("stIdx").textContent = list.length ? `${curIndex + 1} / ${list.length}` : "0 / 0";
+  document.getElementById("stOk").textContent = okCount;
+  document.getElementById("stBad").textContent = badCount;
+  document.getElementById("stRate").textContent = `${rate}%`;
+  document.getElementById("wrongCntBadge").textContent = badCount;
+  document.getElementById("progFill").style.width = `${Math.round((doneIds.length / total) * 100)}%`;
+}
+
+function speakText(txt) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = "ja-JP";
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function renderQuestion() {
+  const list = getFilteredList();
+  updateStats();
+  const fb = document.getElementById("fbPanel");
+  fb.classList.remove("show");
+  answered = false;
+
+  const grid = document.getElementById("optionsGrid");
+  if (!list.length) {
+    document.getElementById("qCatPill").textContent = "복습 완료";
+    document.getElementById("qGuide").textContent = "오답 목록이 비어 있습니다!";
+    document.getElementById("qStem").innerHTML = "틀린 문항이 없습니다. 전체 적중 탭에서 최종 점검하세요.";
+    grid.innerHTML = "";
+    return;
+  }
+
+  if (curIndex >= list.length) curIndex = 0;
+  const q = list[curIndex];
+
+  document.getElementById("qCatPill").textContent = q.catLabel;
+  document.getElementById("qGuide").textContent = `Q${q.id}. ${q.guide}`;
+  document.getElementById("qStem").innerHTML = q.stem;
+
+  grid.innerHTML = q.options.map((opt, idx) => `
+    <button type="button" class="opt-btn jp" data-opt="${idx}">
+      <span class="opt-num">${idx + 1}</span>
+      <span>${opt}</span>
+    </button>
+  `).join("");
+
+  grid.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => selectOption(Number(btn.dataset.opt)));
+  });
+}
+
+function selectOption(chosenIdx) {
+  const list = getFilteredList();
+  if (!list.length || answered) return;
+  answered = true;
+
+  const q = list[curIndex];
+  const isCorrect = chosenIdx === q.ans;
+  results[q.id] = isCorrect;
+
+  if (isCorrect) {
+    wrongSet.delete(q.id);
+  } else {
+    wrongSet.add(q.id);
+  }
+
+  const btns = document.querySelectorAll(".opt-btn");
+  btns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.ans) btn.classList.add("correct");
+    else if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+  });
+
+  const vBox = document.getElementById("verdictBox");
+  vBox.className = "verdict " + (isCorrect ? "ok" : "bad");
+  vBox.textContent = isCorrect
+    ? `⭕ 정답입니다! (${q.ans + 1}번: ${q.options[q.ans]})`
+    : `❌ 오답입니다! 정답은 ${q.ans + 1}번 [${q.options[q.ans]}] — 자동 오답 복습장 등록됨`;
+
+  document.getElementById("fbMnemonic").textContent = q.mnemonic;
+  document.getElementById("fbRule").textContent = q.rule;
+  document.getElementById("fbTrap").textContent = q.trap;
+  document.getElementById("fbPanel").classList.add("show");
+
+  updateStats();
+  speakText(q.tts);
+}
+
+let remainSec = 60 * 60;
+setInterval(() => {
+  if (remainSec > 0) remainSec--;
+  const m = String(Math.floor(remainSec / 60)).padStart(2, "0");
+  const s = String(remainSec % 60).padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+}, 1000);
+
+document.querySelectorAll("#filterTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#filterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    curIndex = 0;
+    renderQuestion();
+  });
+});
+
+document.getElementById("speakBtn").addEventListener("click", () => {
+  const list = getFilteredList();
+  if (list[curIndex]) speakText(list[curIndex].tts);
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  const list = getFilteredList();
+  if (!list.length) return;
+  curIndex = (curIndex - 1 + list.length) % list.length;
+  renderQuestion();
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  const list = getFilteredList();
+  if (!list.length) return;
+  curIndex = (curIndex + 1) % list.length;
+  renderQuestion();
+});
+
+document.addEventListener("keydown", e => {
+  if (["1", "2", "3", "4"].includes(e.key)) {
+    selectOption(Number(e.key) - 1);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("nextBtn").click();
+  } else if (e.key.toLowerCase() === "r") {
+    document.getElementById("speakBtn").click();
+  }
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
